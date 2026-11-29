@@ -174,6 +174,12 @@ export const talks: Talk[] = [
     detail: '台中實體場，線上同步進行。',
     en: { event: 'Taiwan AEC Open-Source Skills Knowledge Base Meetup #4', topic: 'AI Agent Memory and Knowledge Applications', detail: 'An in-person meetup in Taichung, with simultaneous online participation.' },
   },
+  {
+    date: '2026-11-27',
+    event: '新創公司內部分享',
+    topic: 'Company Brain',
+    en: { event: 'Internal talk at a startup', topic: 'Company Brain' },
+  },
   { date: '2026-12-18', event: '新創企業發展協會 演講', en: { event: 'Talk for a startup development association' } },
 ];
 
