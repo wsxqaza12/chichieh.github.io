@@ -11,7 +11,7 @@ tags:
   - tutorial
   - graphrag
   - rag
-sourceHash: 'f5f2c9fb903d'
+sourceHash: 'bdee7bd3f2a9'
 ---
 
 ![](/assets/895bb92b0c08/1*tInzlVhHANaOweOsiiYiow.png)
@@ -32,8 +32,9 @@ So if you want to start an OpenAI-API-compatible server locally more directly, I
 
 This article walks you through using a local LLM server set up with llama.cpp in Microsoft GraphRAG, in two main steps:
 
-A. Start the llama.cpp servers
-B. Microsoft GraphRAG
+- A. Start the llama.cpp servers
+- B. Microsoft GraphRAG
+
 ### A. Start the llama.cpp servers
 
 This step starts two servers, one for completion and one for embedding. For details on setting up the servers, see my earlier [article](../2451807f8ba5/); here's the quick version.

@@ -6,14 +6,14 @@ description: >-
   pitfalls, from broken multi-account routing to a model silently switching to
   Opus and a provider stuck restarting. What happened and how to avoid them.
 tags: []
-sourceHash: '046c98d6827a'
+sourceHash: '6f553d834bf0'
 ---
 
 Last time I shared the Telegram IPv6 networking pothole. This time it's LINE's turn 😂 Over the past few days I built a new agent on OpenClaw for a LINE channel, and stepped into so many potholes I started questioning my life choices. Here are the four problems I hit, in the hope of saving anyone else connecting LINE a bit of debugging time... and some money...
 
 ---
 
-🐛 Pitfall 1: multi-account webhook routing breaks, and every message goes to the main agent
+## 🐛 Pitfall 1: multi-account webhook routing breaks, and every message goes to the main agent
 
 This was fixed early on, but I still ran into the same problem, which was frankly supernatural. Reinstalling the gateway finally fixed it.
 
@@ -25,7 +25,7 @@ Simply put, the accountId was passed correctly on the LINE API side, but when Op
 
 ---
 
-🐛 Pitfall 2: the model on LINE silently switches, and the bill takes off 💸
+## 🐛 Pitfall 2: the model on LINE silently switches, and the bill takes off 💸
 
 Reinstalling the gateway fixed the problem above, but I hit another one. Talking to the same session through WebChat, the model was correct (GPT-5-nano, which I'd set in the agent). But as soon as the conversation came in through LINE, the model silently switched back to main's default, Opus 4.6. The prompt was fine, though.
 
@@ -41,7 +41,7 @@ Check that the model field is the one you set. Honestly, I still don't know why 
 
 ---
 
-🐛 Pitfall 3: mentionPatterns does nothing in groups
+## 🐛 Pitfall 3: mentionPatterns does nothing in groups
 
 I added OpenClaw to a LINE group and wanted it to reply only when someone @mentioned it or used a particular keyword, so I set requireMention and mentionPatterns.
 
@@ -56,7 +56,7 @@ If you only use it one-on-one in private messages, it doesn't matter. But if you
 
 ---
 
-🐛 Pitfall 4: the LINE provider restarts forever and is unusable
+## 🐛 Pitfall 4: the LINE provider restarts forever and is unusable
 
 This was the most troublesome and the strangest. After the LINE channel starts, there's no error at all, but the log keeps showing:
 

@@ -6,7 +6,7 @@ description: >-
   experiential and working memory each do a different job, and stacking them
   against memory's form gives you a map of the field.
 tags: []
-sourceHash: 'f9c52f55046a'
+sourceHash: '7835c46ee515'
 ---
 
 Last time we talked about what an agent's memory actually looks like: the same memory can be written as text in a vector DB, learned into model parameters, or hidden in a KV cache. Once you know the forms memory can take, the next question is more practical: what is actually worth remembering?
@@ -22,6 +22,7 @@ This time let's take a different angle, again from the functions described in *M
 The survey roughly divides memory into three kinds: factual memory (what I know), experiential memory (what I've learned from the past) and working memory (what I'm handling right now). Put simply: facts, experience and the workbench. Let's go through them one by one.
 
 ![The three functions of agent memory: factual, experiential and working](/content-images/%E5%AF%AB%E9%81%8E%E7%9A%84%E6%96%87%E7%AB%A0/%E6%8A%80%E8%A1%93/images/image-31.webp)
+
 ---
 
 ## 1. Factual memory: what does the world look like right now?

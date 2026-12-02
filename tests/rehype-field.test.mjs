@@ -45,6 +45,22 @@ test('caption citations work and multiple sources in one paragraph keep their re
   assert.match(code, /<strong>Second<\/strong>/);
 });
 
+test('long numbered captions stay with their image while long commentary stays in the body', async () => {
+  const image = '![Model evaluation](https://example.com/results.png)';
+  const explanation = 'The paper compares the updated result with the original answer. '.repeat(4).trim();
+  const body = [
+    image, `*Figure 7. ${explanation} [Source](https://example.com/paper).*`,
+    image, `Figure 7 shows how the scores changed. ${explanation}`,
+    image, `*${explanation}*`,
+  ].join('\n\n');
+  const { code } = await render(body, { original: 'example' });
+  assert.equal((code.match(/<figcaption>/g) || []).length, 1);
+  assert.match(code, /<figcaption><span class="fn">Fig\. 7<\/span>/);
+  assert.match(code, /<a href="https:\/\/example\.com\/paper"[^>]*>Source<\/a>\.<\/span><\/figcaption>/);
+  assert.match(code, /<p>Figure 7 shows how the scores changed/);
+  assert.match(code, /<p><em>The paper compares/);
+});
+
 test('ordinary links, unverified author names, lookalike hosts and code never become citations', async () => {
   const { code, metadata } = await render('Gao et al. (2023). [Site](https://example.com) [Lookalike](https://arxiv.org.example.com/abs/2212.10496)\n\n```md\n[Code](https://arxiv.org/abs/2212.10496)\n```');
   assert.equal(notes(code).length, 0);

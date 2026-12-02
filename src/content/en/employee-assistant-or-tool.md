@@ -6,7 +6,7 @@ description: >-
   they define an agent differently at the root. Following their memory design
   shows who each one thinks the agent is.
 tags: []
-sourceHash: 'ed8de314dd4b'
+sourceHash: 'fb36fdf5c08d'
 ---
 
 ![Claude Code, OpenClaw and Hermes Agent compared](/content-images/%E5%AF%AB%E9%81%8E%E7%9A%84%E6%96%87%E7%AB%A0/%E6%8A%80%E8%A1%93/images/image-1.webp)
@@ -54,7 +54,7 @@ Its memory is layered. A user-profile layer reasons about your conversations asy
 
 Hermes's design philosophy is that "experience accumulates into skills, and interaction shapes personality." It assumes you'll spend a long time with the same agent, so it lays track specifically for "self-evolution." That's a completely different worldview from OpenClaw's, where agents are employees who each exist independently and stick to their own jobs.
 
-#Conclusion
+## Conclusion
 
 Put the three frameworks side by side, and even though everyone is talking about agents, the worldviews underneath are fundamentally different. Claude Code's memory serves the project and the user, and the agent is the execution layer for engineering tasks. OpenClaw's memory is tied to individual agents, and each agent is an employee with an identity and responsibilities. Hermes's memory accumulates in layers in a user profile, and the agent is an assistant that evolves with you.
 

@@ -96,7 +96,9 @@ function figures(root) {
       const alt = String(img.properties.alt || '').replace(/[*\\]/g, '').trim();
       const solidN = next.children.filter((c) => !isBlank(c));
       const single = solidN.length === 1 && (isEl(solidN[0], 'em') || isEl(solidN[0], 'strong'));
-      if (t && t.length <= 200 && ((alt && t === alt) || single || /^(圖|figure|fig\.)\s*\d+/i.test(t))) {
+      const numberedCaption = /^(?:圖|figure|fig\.)\s*\d+(?:\.(?=\s|$)|[：:　])/i.test(t);
+      const shortCaption = t && t.length <= 200 && (t === alt || single || /^(?:圖|figure|fig\.)\s*\d+/i.test(t));
+      if (numberedCaption || shortCaption) {
         caption = single ? solidN[0].children : next.children;
         kids.splice(j, 1);
       }

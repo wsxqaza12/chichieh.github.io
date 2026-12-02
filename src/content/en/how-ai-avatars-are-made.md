@@ -11,7 +11,7 @@ tags:
   - digital-twin
   - deep-learning
   - ai-avatars
-sourceHash: '36ca0db431ba'
+sourceHash: '7a5e75bf60f3'
 ---
 
 Avatars have long been part of our digital lives, from game characters to personalized images on social media, showing up in many forms in all kinds of places. But with the strong rise of GenAI, AI-driven avatars (AI avatars) are evolving faster than ever, getting smarter and more lifelike, and more useful for everyday needs, like FTV's AI news anchor launched last year, virtual customer-service agents and KFC's ordering robot. AI avatars are gradually becoming part of our lives.
@@ -110,13 +110,15 @@ These models are designed for real-time rendering, balancing performance and vis
 1. **Character modeling:** use **Blender**, **Maya** or **ZBrush** to build the character's basic form, designing details including body proportions, facial features and clothing. Follow good topology so the model has an animation-friendly polygon layout.
 2. **Adding a skeleton and motion capture:** set up a skeleton and weight-bind it (rigging) to give the character movement controls, and use **motion capture** to record real human movements, or use [**Mixamo**](https://www.mixamo.com/) to generate movements to apply to the character.
 3. **Lip sync**: lip sync can be done with AI or audio analysis. Some common methods:
-● **NVIDIA Audio2Face**: based on deep learning, it automatically generates realistic mouth animation from speech, suited to high-quality AI avatars.
-● **Rhubarb Lip Sync**: an open-source tool that analyzes the speech in audio and generates mouth animation, suited to games or animation.
-● **Live Link Face** (for Unreal Engine): real-time face capture through iPhone ARKit to drive mouth animation.
+
+   - **NVIDIA Audio2Face**: based on deep learning, it automatically generates realistic mouth animation from speech, suited to high-quality AI avatars.
+   - **Rhubarb Lip Sync**: an open-source tool that analyzes the speech in audio and generates mouth animation, suited to games or animation.
+   - **Live Link Face** (for Unreal Engine): real-time face capture through iPhone ARKit to drive mouth animation.
 4. **Facial animation**: use blendshapes or skeleton-driven techniques to capture and drive the character's facial expressions.
-● **Faceware**: professional face-capture technology, often used for film-grade character animation.
-● **iPhone ARKit**: high-precision face tracking through the TrueDepth camera.
-● **DeepMotion Animate**: uses AI to infer facial animation that matches speech.
+
+   - **Faceware**: professional face-capture technology, often used for film-grade character animation.
+   - **iPhone ARKit**: high-precision face tracking through the TrueDepth camera.
+   - **DeepMotion Animate**: uses AI to infer facial animation that matches speech.
 
 ### (3). Uses
 

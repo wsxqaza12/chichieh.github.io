@@ -14,7 +14,6 @@ tags:
 source: medium
 hero: /assets/fced76fdb8b9/0*tSPdWAgLKlOIgTPB.png
 ---
-### RAG \(Retrieval Augmented Generation\): 為自然語言處理揭開新篇章
 ### 一\. 為甚麼要用 RAG ?
 
 如果使用 pretrain 好的 LLM 模型，應用在你個人的情境中，勢必會有些詞不達意的地方，例如問 LLM 你個人的訊息，那麼它會無法回答；這種情況在企業內部也是一樣，例如使用 LLM 來回答企業內部的規章條款等。

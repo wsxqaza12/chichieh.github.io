@@ -6,7 +6,7 @@ description: >-
   couldn't tell me what to build next. What reference points, adoption stages and
   segmentation taught me about focus.
 tags: []
-sourceHash: 'ea6aac483fe0'
+sourceHash: '82603b9f86ea'
 ---
 
 Last November, after taking a strategy workshop with YO from Fresh Milk Workshop, a Taiwanese dairy startup, I wrote a very long reflection. I had just realized that I'd spent all my time heads-down building features without ever thinking clearly about why we were building them. So after the workshop, for the first time, I wrote our vision down in full: Rebuilding how humans absorb, connect, and evolve knowledge. Once it was written, I felt much more grounded. I even believed that as long as I looked up and saw our North Star ten years out clearly, I'd be able to judge any new opportunity or suggestion on the spot.
@@ -18,7 +18,7 @@ As a founder you often hear two kinds of advice. Some people remind you to think
 Of course I know time and resources are limited. But knowing that wasn't enough to help me make trade-offs, because the directions we set aside might genuinely be valuable, and I had a hard time proving they weren't worth the investment. Then recently I took Cindy's course on early-user needs discovery and PMF, read the books she recommended, *Diffusion of Innovations* and *Crossing the Chasm*, and then took a Lean Canvas course from Octopus Bro (his nickname) at Xiaoshuwu, a Taiwanese chain of rentable meeting and study rooms. Suddenly the problem I'd been stuck on for months all clicked together. If last year's strategy workshop taught me to look up at the vision in the distance, these recent courses and books finally showed me how to take the next step under my feet. I hadn't felt a breakthrough like that in a long time, and honestly it's pretty exciting.
 
 
-**Change the reference point, and even your competitors change**
+## Change the reference point, and even your competitors change
 
 The first thing in this round of learning that woke me up was when Cindy talked in class about the "reference point" we choose when we look at things.
 
@@ -31,7 +31,7 @@ I also went back to the problem I'd written during a class exercise: "How do we 
 But pulling the question up a level has its own risk. If rephrasing things lets me find a bigger market for what I already wanted to build, how do I know whether I'm getting closer to a real need, or just getting better at explaining my own product? So reference points took on another meaning for me. They shape which problems I see and which constraints I ignore. Being able to look from a different angle matters, but after switching I still have to check whether that angle maps to the choices users actually make.
 
 
-**Why a ten-year vision didn't tell me what to do now**
+## Why a ten-year vision didn't tell me what to do now
 
 Once I'd figured out reference points, I finally understood why I felt so grounded after writing the vision last year, yet this year I was still being torn back and forth between "think further ahead" and "focus on what's in front of you."
 
@@ -42,7 +42,7 @@ Advice I used to think was contradictory was really answering questions at diffe
 My view of milestones changed along with this. I used to see milestones mostly as a list of things we planned to finish. Now I've started asking what we should know at the end of each stretch that we didn't know before, so that we have good enough reasons to plan the next one. The entry point I pick now doesn't have to look exactly like where we end up in ten years, but I have to be able to say what evidence this first step will build up for the decisions that come after. Thinking this way, I can also let go more calmly of directions that are genuinely valuable but that we don't yet have enough reason to put resources into.
 
 
-**Why one group's approval doesn't carry over to the next**
+## Why one group's approval doesn't carry over to the next
 
 Reading *Diffusion of Innovations* and *Crossing the Chasm* with these thoughts about stages in mind, I noticed that the way people adopt new things has more layers than I'd thought.
 
@@ -55,7 +55,7 @@ I tried putting this back into a work situation we all know. Say someone spends 
 That suddenly made it clear to me why the approval a product gets early on often doesn't extend outward. Flaws some people are willing to tolerate may be exactly the risks another group can't afford. When your first group of friends says your thing is great to use, their forgiving use cases and their enthusiasm for tinkering are wrapped up in that verdict too. If I happily accept "great to use" and strip away all the assumptions behind it, I can easily overestimate how far that experience applies. This is where I paused longest while reading *Crossing the Chasm*. When the market needs to expand, I have to work out again why the next group makes its decisions. I can't expect them to simply be people who heard about it later and will eventually accept the same pitch.
 
 
-**It turns out there are so many differences inside a segment**
+## It turns out there are so many differences inside a segment
 
 All the concepts I'd picked up from the books only really sparked in my head once I took Octopus Bro's Lean Canvas course.
 
@@ -70,7 +70,7 @@ When Octopus Bro talked about core users at the current stage, he specifically r
 Putting all of this together and going back to the beachhead market in *Crossing the Chasm*, I finally understood completely why it's not just about shrinking your target numbers. You have to concentrate fire on fully solving one important scenario, build a complete solution that lets people actually finish their work, and build up real cases the next person can see and trust. With Cairn we're still confirming our early core use case, which is different from the book's situation of crossing into the mainstream market. But this way of thinking has already got me asking how much reference value the results of the group we pick now will actually have for the next group. When I realized that theory I thought I'd understood from the books a few days earlier could finally be used to take apart the choices in front of me, that excitement of a breakthrough was very real 🙌
 
 
-**Focus also changes how I understand feedback**
+## Focus also changes how I understand feedback
 
 After putting the threads from these courses and books together, I came to a new understanding of "focus" that I'd never thought about before.
 

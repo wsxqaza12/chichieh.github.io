@@ -12,9 +12,6 @@ tags:
 source: medium
 hero: /assets/2bfcc3ad8b54/1*GS6DD02acuBXekM1g7CQlQ.png
 ---
-### 一起為開源貢獻\! 提交第一個PR \| 新手向
-
-
 ![](/assets/2bfcc3ad8b54/1*GS6DD02acuBXekM1g7CQlQ.png)
 
 

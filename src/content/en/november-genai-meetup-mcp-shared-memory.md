@@ -5,7 +5,7 @@ description: >-
   Notes from my November GenAI meetup talk: how MCP is growing from a connector into agent infrastructure,
   and the concrete problems I hit trying to give multiple AI tools a shared memory.
 tags: []
-sourceHash: 'd7a12a1d0e57'
+sourceHash: '271b177bc2e9'
 ---
 
 "Does MCP have a future? In a few years, will we be talking about it the way we talk about WAP?"
@@ -22,15 +22,15 @@ Hooking tools up to AI used to mean running one wire to the left and another to 
 
 In the first half of the talk, I went through three common approaches people have been building on top of MCP lately to deal with this:
 
-**① Tool Search: find the tools you need when you need them.**
+## ① Tool Search: find the tools you need when you need them.
 
 Instead of stuffing the whole tool catalog into the AI's head up front, let the agent first search for the tools it needs this time, then load only those tool definitions. Anthropic's official example shows roughly an 85% reduction in tool-related context, which leaves the AI some room to do the actual work.
 
-**② Gateway / Router: put one switchboard in front of a pile of services.**
+## ② Gateway / Router: put one switchboard in front of a pile of services.
 
 Bring the entry points of different MCP servers together, and let this layer route each request to the right place. It can also centralize authorization, access control and usage logs. What this mainly solves is how services get connected, who can use them and how they're managed. Just adding a gateway won't make the context any smaller on its own.
 
-**③ Backend Code Execution: let code process the data first, then hand back the result.**
+## ③ Backend Code Execution: let code process the data first, then hand back the result.
 
 Let the agent write code that chains multiple operations together on the backend, filters and organizes the data, and returns only the result needed this time. Cloudflare's Server-side Code Mode, for example, exposes just two tools, search() and execute(), yet behind them it can reach more than 2,500 API endpoints, and the initial tool definitions take only about 1,000 tokens. The front of house looks minimal while the back of house is run off its feet.
 

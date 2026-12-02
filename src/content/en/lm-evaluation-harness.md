@@ -11,11 +11,10 @@ tags:
   - artificial-intelligence
   - programming
   - tutorial
-sourceHash: '3a6b74352e55'
+sourceHash: '83079802b3e9'
 ---
 
-### LLM evaluation tutorial: EleutherAI LM Evaluation Harness
-
+LLM evaluation tutorial: EleutherAI LM Evaluation Harness
 
 ![](/assets/42628a4362f7/1*6AlMGCA3cZK6E3Ef2OrELw.png)
 

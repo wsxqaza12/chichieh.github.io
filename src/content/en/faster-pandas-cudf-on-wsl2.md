@@ -11,7 +11,7 @@ tags:
   - conda
   - installation
   - performance
-sourceHash: '108687241173'
+sourceHash: '2e5b84cc5451'
 ---
 
 ![](/assets/8eabac894a59/1*ZllpRz5xeKRtoNewSnkg_g.png)
@@ -30,9 +30,9 @@ cuDF's performance depends on NVIDIA's CUDA, so installing CUDA is a prerequisit
 
 First, it has some requirements for your machine. Check whether yours meets them before continuing:
 
-**- OS:** Windows 11 with Ubuntu 22.04 instance for WSL2.
-**- WSL Version:** WSL2 (WSL1 not supported).
-**- GPU:** GPUs with [Compute Capability](https://developer.nvidia.com/cuda-gpus) 7.0 or higher (16GB+ GPU RAM is recommended).
+- **OS:** Windows 11 with Ubuntu 22.04 instance for WSL2.
+- **WSL Version:** WSL2 (WSL1 not supported).
+- **GPU:** GPUs with [Compute Capability](https://developer.nvidia.com/cuda-gpus) 7.0 or higher (16GB+ GPU RAM is recommended).
 
 Next we need to install conda-libmamba-solver. It's a Conda component that uses `libmamba` as the underlying solver for package dependencies and environment resolution. `libmamba` is the core of the Mamba project, an alternative to Conda that aims to provide faster package management and resolution. If you're interested, see [Mamba on GitHub](https://github.com/mamba-org/mamba).
 ```bash

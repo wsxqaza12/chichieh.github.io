@@ -6,14 +6,16 @@ description: >-
   the paper OpenAI cited, on why models misjudge risk and how prompt chaining
   helps.
 tags: []
-sourceHash: '9b91066e3efb'
+sourceHash: '10d62371d038'
 ---
 
 After reading OpenAI's "Why language models hallucinate," I went on to read CK Wu's paper that OpenAI cites, "Answer, Refuse, or Guess? Investigating Risk-Aware Decision Making in Language Models," and wrote a short guided read that I want more people to see.
 
 Below are my notes on the paper. They've been heavily revised, so I recommend reading the version at the link:
 https://lnkd.in/gbAjF3Zz
+
 -----------------------------------------
+
 As an AI engineer, here's the question: when an LLM answers a question and isn't sure of the answer, should it answer directly, politely decline, or take a gamble and guess? It sounds simple, but it bears on the safety and reliability of AI systems. If it answers wrong, the consequences range from misinformation to real harm. In a medical diagnosis setting, for example, a model giving an answer when it isn't confident could hurt a patient. In low-risk settings, like everyday Q&A, a wrong guess is no big deal.
 So an ideal language model should decide dynamically whether to answer, refuse or just guess, depending on how risky the situation is. This is what's called risk-aware decision making, and the idea reflects what we hope for from safer, more reliable AI.
 

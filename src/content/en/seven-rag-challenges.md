@@ -11,10 +11,10 @@ tags:
   - llamaindex
   - rag
   - research
-sourceHash: '9cf855a1b819'
+sourceHash: '1a1448ed7dd9'
 ---
 
-### RAG optimization: 7 challenges and how to solve them, to improve your LLM
+RAG optimization: 7 challenges and how to solve them, to improve your LLM
 
 In today's fast-moving field of AI, large language models (LLMs) have become ubiquitous. They've changed how we communicate with machines and are having a revolutionary impact across industries.
 

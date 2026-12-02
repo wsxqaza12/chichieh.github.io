@@ -10,11 +10,10 @@ tags:
   - pull-request
   - github
   - developer-guides
-sourceHash: 'ad1635a58c44'
+sourceHash: 'a9b3b23be5c5'
 ---
 
-### Let's contribute to open source! Submitting your first PR, for beginners
-
+Let's contribute to open source! Submitting your first PR, for beginners
 
 ![](/assets/2bfcc3ad8b54/1*GS6DD02acuBXekM1g7CQlQ.png)
 

@@ -11,10 +11,8 @@ tags:
   - ai
   - machine-learning
   - research
-sourceHash: '0636dab61503'
+sourceHash: '41da8e68ca79'
 ---
-
-### Comparing LLM specs: ChatGPT, Gemini, Claude, Mistral, Llama and more
 
 Last updated: 2024/04/26
 

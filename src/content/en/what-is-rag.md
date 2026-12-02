@@ -9,10 +9,11 @@ tags:
   - llm
   - research
   - fine-tuning
-sourceHash: '662937dfe497'
+sourceHash: '8ac19ac0aae3'
 ---
 
-### RAG (retrieval-augmented generation): a new chapter for natural language processing
+RAG (retrieval-augmented generation): a new chapter for natural language processing
+
 ### 1. Why use RAG?
 
 If you take a pretrained LLM and apply it to your own situation, there are bound to be places where it misses the mark. Ask an LLM about your personal information, for example, and it can't answer. The same goes for companies, like using an LLM to answer questions about internal rules and regulations.
