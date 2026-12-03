@@ -1,15 +1,14 @@
 ---
 original: 長任務分工
-title: Leading AI Through Long-Running Tasks
+title: "Leading AI Through Long-Running Tasks 1 | From switching between thirty or forty tmux windows until I broke down, to tapping my phone and letting AI run 24 hours a day"
 description: >-
   How we went from juggling thirty-odd tmux windows to running AI around the clock
   from my phone: a team structure, four verification gates, and desk, a small tool
   for decisions and communication rules.
 tags: []
-sourceHash: '3beb0bd9636c'
+sourceHash: 'b4b9fd7d29ce'
 ---
 
-1 | From switching between thirty or forty tmux windows until I broke down, to tapping my phone and letting AI run 24 hours a day
 
 When I was playing with OpenClaw earlier this year, I spent a lot of time figuring out how to organize multiple agents. At first I tried having a single Orchestrator Agent coordinate everything, but it fell apart because messages got distorted as they passed through each layer. In the end I switched to leading a few heads directly, with one more layer dispatched under them, and let them talk to each other by mentioning one another. Then in September, when GPT-6 Astra had just come out, I had it lead a long-running algorithm research project. It turned out the model was still far too cautious on long tasks. Every report said something like "this stage isn't proven yet, we haven't achieved X yet," and it kept burrowing into small details and going back and forth. After almost a month of that I really couldn't take it anymore 🫠 Only when Claude Opus 5.5 came out, and I put Opus 5.5 in the lead and moved GPT to be the worker doing the execution, did long tasks actually start running continuously. Overall efficiency jumped way ahead.
 
@@ -23,7 +22,7 @@ Below is a screenshot of what desk ended up looking like. After that I'll go thr
 
 ![The desk interface](/content-images/%E5%AF%AB%E9%81%8E%E7%9A%84%E6%96%87%E7%AB%A0/%E6%8A%80%E8%A1%93/images/%E9%95%B7%E4%BB%BB%E5%8B%99%E5%88%86%E5%B7%A5/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-29%20153308.webp)
 
-**1. One Opus leading about four lines of work is just right**
+## 1. One Opus leading about four lines of work is just right
 
 When we first replaced GPT-6 Astra with Opus 5.5 in the lead, the structure we set up looked a lot like a manager with a few team leads. It's actually very close to the "AI employee" idea people were playing with early on, except everything is focused on engineering. Day to day I only talk to a few Opus team leads. Each Opus session is responsible for a few lines of work, and the actual code writing and test running gets dispatched further down to Codex workers.
 
@@ -38,7 +37,7 @@ The lead Opus mainly does three things:
 
 As for keeping a single session alive for weeks, auto-compacting when the conversation gets too long and writing handoff notes are already basic Claude Code capabilities. What we built on top is having every session wait in the background on standby, only waking up when someone replies or calls on it by name, so I don't have to watch each one myself.
 
-**2. Verification standards: first write "what counts as done" as gates a machine can run**
+## 2. Verification standards: first write "what counts as done" as gates a machine can run
 
 The precondition for daring to let thirty-odd AIs run on their own is that "done" can be checked by the system. I've talked before about this view: the stronger the model, the more its mistakes look right, and if you rely on human eyes alone, sooner or later things slip through. So we first set up four verification gates in our engineering workflow, turning the acceptance criteria in my head into a feedback loop that every change has to pass through.
 
@@ -52,7 +51,7 @@ The fourth is defining "done" as the point where users actually get it. New feat
 
 These four gates hold up "engineering execution with an objective right or wrong" pretty well, but these few rules alone aren't really enough. How to design the CI, and how to keep these hundreds of PRs from rotting the architecture and piling up tech debt, has too many details, so I'll go into that in the next post. This verification setup also has a clear boundary. Writing code, running tests and fixing bugs are things machines can verify themselves. But as soon as you hit a trade-off with no standard answer, like how to define the spec, what to do first, or whether this version ships, the verification system can't help, and all of it ends up back on me.
 
-**3. The bottleneck became me**
+## 3. The bottleneck became me
 
 Once verification and layering were on track, after a week or two of running we noticed the whole team's speed was starting to get stuck on me. When engineering execution can almost all run to completion automatically, what floats to the surface is every big and small decision that a person has to make.
 
@@ -60,7 +59,7 @@ I usually manage these AIs with tmux, and I easily end up with thirty or forty s
 
 So we pulled everything that needs a human decision into one place, and that's desk. Whenever Claude has something to ask me, it always goes to desk. Once it's posted, the AI turns to work that isn't affected, so its tasks don't get stuck, and I only need to open one page to clear all the decisions in one go.
 
-**4. Message passing between AIs is expensive and drops things**
+## 4. Message passing between AIs is expensive and drops things
 
 Right after we consolidated the questions AIs bring to me, we hit another, bigger pothole: message passing between the AIs blew up.
 
@@ -70,7 +69,7 @@ So we quickly added some organizational discipline. Each lead Claude manages its
 
 ![Another screenshot of desk](/content-images/%E5%AF%AB%E9%81%8E%E7%9A%84%E6%96%87%E7%AB%A0/%E6%8A%80%E8%A1%93/images/%E9%95%B7%E4%BB%BB%E5%8B%99%E5%88%86%E5%B7%A5/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-29%20153401.webp)
 
-**5. How desk actually works**
+## 5. How desk actually works
 
 Compared with switching windows one by one in tmux to keep an eye on progress, now that I have desk my daily routine is very simple:
 - Waiting on you: this is the page I open most. Anything an AI needs to ask me is organized into a card with the background, the options and its recommendation. I can reply on my phone by tapping an option, adding a sentence or pasting an image when needed, and the reply usually reaches the right session within a minute or two
@@ -83,7 +82,7 @@ Beyond being something for me to look at, desk's more important role is actually
 
 ![A third screenshot of desk](/content-images/%E5%AF%AB%E9%81%8E%E7%9A%84%E6%96%87%E7%AB%A0/%E6%8A%80%E8%A1%93/images/%E9%95%B7%E4%BB%BB%E5%8B%99%E5%88%86%E5%B7%A5/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-29%20153340.webp)
 
-**6. Results after using desk**
+## 6. Results after using desk
 
 We started using desk on 11/18. Looking at the records for the two weeks from 11/15 to 11/28:
 - The AIs asked me about 327 things, I answered 292 of them, and the median response time was 42 minutes
@@ -96,7 +95,7 @@ Compared with the two weeks from 10/29 to 11/11, merged PRs went from 180 to 581
 
 For me personally, though, the change I feel most is how day-to-day work feels. Now I only need to handle the big-picture decisions. If there's a problem, I talk to the head of that line and they pass it down themselves. Running things this way, the information flowing between the lines lines up better and better with the overall plan. Even when I'm busy outside and don't have time to sit at my computer watching development, I can pull out my phone during a spare moment, open desk, tap a few times to clear the decisions, and the AIs underneath keep moving forward on the plan almost 24 hours a day.
 
-**7. This coming week's experiments**
+## 7. This coming week's experiments
 
 This setup and its rules are still evolving. Most of the gates above still review things after the fact and send problems back. This week we started moving the pitfalls we hit most often one step earlier, writing them directly as automatic checks so the AI gets stopped the moment it makes the mistake:
 - On 11/30 we installed a pre-execution check that blocks three kinds of commands we've been burned by, such as using pkill -f to kill processes (on 11/23 a session killed itself that way 🤣). When it blocks one, it tells the AI the right way to do it
