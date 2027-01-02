@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import TalkProfile from '../components/TalkProfile.astro';
 import { getAllPosts, postUrl } from '../lib/posts';
 import { REGIONS } from '../lib/regions';
-import { topics, formats } from '../data/speaking';
-import { talks, media, talkStats, type Talk } from '../data/experience';
+import { speakingBio, topics, formats } from '../data/speaking';
+import { media, talkStats, type Talk } from '../data/experience';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -15,7 +15,7 @@ const L = (zh: string, e: string) => (en ? e : zh);
 
 const posts = (await getAllPosts()).filter((p) => !p.data.draft);
 const find = (id?: string) => (id ? posts.find((p) => p.id === id) : undefined);
-const { today, year, completed, upcoming, done: total, scheduled } = talkStats();
+const { past, pastTotal, upcoming, annual } = talkStats();
 const ev = (t: Talk) => (en && t.en ? t.en.event : t.event);
 
 // 講過的場子：依活動名稱分成研討會、社群、校園、企業
@@ -29,7 +29,7 @@ const kindOf = (t: Talk) => {
 const kinds = en ? ['Conferences', 'Communities', 'Campuses', 'Companies'] : ['研討會', '社群', '校園', '企業'];
 const groups = kinds.map((name, k) => ({
   name,
-  items: [...new Set(completed.filter((t) => kindOf(t) === k).map((t) => ev(t).replace(/（[^）]*）|\([^)]*\)/g, '').replace(new RegExp(` ${year}$`), '').trim()))],
+  items: [...new Set(past.filter((t) => kindOf(t) === k).map((t) => ev(t).replace(/（[^）]*）|\([^)]*\)/g, '').trim()))],
 }));
 const region = (key?: string) => REGIONS.find((r) => r.key === key);
 const photos = [
@@ -39,7 +39,7 @@ const photos = [
 ];
 ---
 
-<Base lang={lang} title={L('邀請演講與合作', 'Speaking & workshops')} description={L(`邀請黃琪婕演講、工作坊、企業內訓與 AI 顧問。${year} 年已完成 ${total} 場演講，講 AI Agent、Agent Memory 與 OpenClaw。`, `Invite ChiChieh Huang for talks, workshops, corporate training and advisory on AI agents and agent memory. ${total} talks given in ${year}.`)}>
+<Base lang={lang} title={L('邀請演講與合作', 'Speaking & workshops')} description={L('邀請黃琪婕分享 AI Agent、Agent Memory 與 OpenClaw 實作，提供演講、工作坊、企業內訓與 AI 顧問服務。', 'Invite ChiChieh Huang for talks, workshops, corporate training and advisory on AI agents and agent memory.')}>
   <main class="wrap">
     <section class="hero">
       <div class="ht">
@@ -47,11 +47,11 @@ const photos = [
         <h1>{en ? <>Invite me to talk about <b>AI agents</b>.</> : <>邀請我來講 <b>AI Agent</b></>}</h1>
         <p class="lede">
           {en
-            ? `I’m ChiChieh Huang, a founder and AI engineer in Taipei. In ${year} I gave ${total} talks, from AWS Summit Taipei, WiDS Taiwan and the Taiwan AI Annual Conference to meetups, campuses and corporate trainings. Everything I talk about is something I’ve built, run or broken myself.`
-            : `${year} 年我站上 ${total} 個講台，從 AWS Summit Taipei、WiDS Taiwan、台灣人工智慧年會，到社群小聚、校園與企業內訓。我講的，都是自己實際做過、跑過、踩過坑的東西。`}
+            ? `I’m ChiChieh Huang, a founder and AI engineer in Taipei. ${speakingBio.en} Everything I talk about is something I’ve built, run or broken myself.`
+            : `我${speakingBio.zh}我講的，都是自己實際做過、跑過、踩過坑的東西。`}
         </p>
         <div class="facts">
-          <div><b>{total}</b><span>{L(`${year} 年已完成場次`, `talks given in ${year}`)}</span></div>
+          {pastTotal > 0 && <div><b>{pastTotal}</b><span>{L('場演講與工作坊（累計）', 'talks & workshops')}</span></div>}
           <div><b>{media.length}</b><span>{L('家媒體採訪', 'media features')}</span></div>
           <div><b>{posts.length}</b><span>{L('篇技術文章', 'essays')}</span></div>
         </div>
@@ -120,10 +120,9 @@ const photos = [
 
     <section class="s" id="record">
       <div class="sh">
-        <div class="lab">{L(`講過的場子 · ${year}`, `Where I’ve spoken · ${year}`)}</div>
-        <h2>{en ? <><b>{total}</b> talks given this year</> : <>今年已完成 <b>{total}</b> 場</>}</h2>
-        {scheduled > 0 && <p>{L(`另有 ${scheduled} 場預定。`, `${scheduled} more scheduled.`)}</p>}
-        <p>{L('研討會、社群、校園與企業都有。下面是今年累積場次的爬升剖面。', 'Conferences, communities, campuses and companies. Below is the year’s cumulative ascent.')}</p>
+        <div class="lab">{L('演講紀錄', 'Speaking history')}</div>
+        <h2>{L('講過的場子', 'Where I’ve spoken')}</h2>
+        <p>{L('從研討會、社群小聚，到校園演講與企業內訓。', 'Conferences, meetups, universities and in-house training sessions.')}</p>
       </div>
       <div class="photos">
         {photos.map((ph) => (
@@ -135,9 +134,9 @@ const photos = [
           <div class="grp"><span class="lab">{g.name}</span><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>
         ))}
       </div>
-      <TalkProfile talks={talks} year={year} today={today} lang={lang} />
+      {annual && <TalkProfile {...annual} lang={lang} />}
       {upcoming.length > 0 && (
-        <p class="next"><span class="lab">{L('下一站', 'Next')}</span>{upcoming.map((t) => <span><b>{t.date.slice(5).replace('-', '.')}</b> {ev(t)}</span>)}</p>
+        <p class="next"><span class="lab">{L('下一站', 'Next')}</span>{upcoming.map((t) => <span><b>{t.date.replaceAll('-', '.')}</b> {ev(t)}</span>)}</p>
       )}
       <p class="press"><span class="lab">{L('受訪', 'Featured in')}</span>{media.map((m) => (en && m.en ? m.en.outlet : m.outlet)).join(L('、', ', '))}</p>
       {!en && <p class="more"><a class="btn" href="/experience/">完整演講紀錄、獎項與報導 →</a></p>}

@@ -8,7 +8,8 @@ import Summit from '../components/Summit.astro';
 import { getAllPosts, getEnglishPosts, postUrl, postDate, titleIn, lengthOf, englishOf, type Post } from '../lib/posts';
 import { series, seriesOf, resolveSeries } from '../data/series';
 import { projects, projectText } from '../data/projects';
-import { talks, media, talkStats } from '../data/experience';
+import { media, talkStats } from '../data/experience';
+import { speakingBio } from '../data/speaking';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -42,8 +43,8 @@ svg += `<polyline points="${prof.map((q, i) => `${X(i)},${Y(q.c)}`).join(' ')}" 
 prof.forEach((q, i) => (svg += `<circle cx="${X(i)}" cy="${Y(q.c)}" r="5" class="dot"><title>S${q.s.n}·${q.ep} ${titleIn(q.post, lang).replace(/[<&]/g, '')} · ${q.c.toLocaleString('en-US')} ${L('字', 'words')}</title></circle>`));
 
 // 演講
-const { today, year, yearTalks, done: talkTotal, scheduled } = talkStats();
-const marks = yearTalks.filter((t) => t.major || t.date > today);
+const { past, pastTotal, upcoming, scheduled, annual } = talkStats();
+const marks = [...upcoming, ...past.filter((t) => t.major)];
 
 const hackathon = find('antropic-hackathon');
 const [lead, ...rest] = projects;
@@ -103,16 +104,21 @@ const leadT = projectText(lead, lang);
 
     <section class="s" id="talks">
       <div class="sh">
-        <div class="lab">{L(`足跡 · ${year} 演講`, `Footprints · Talks in ${year}`)}</div>
-        <h2>{en ? <><b>{talkTotal}</b> talks given this year</> : <>今年已完成 <b>{talkTotal}</b> 場</>}</h2>
-        {scheduled > 0 && <p>{L(`另有 ${scheduled} 場預定。`, `${scheduled} more scheduled.`)}</p>}
-        <p>{L('累積場次的爬升剖面。標記點是大型場次，虛線是還沒走到的路。', 'An ascent profile of talks given this year. Marked points are major events; the dashed line is still ahead.')}</p>
+        <div class="lab">{L('足跡 · 演講紀錄', 'Footprints · Speaking history')}</div>
+        <h2>{en
+          ? (pastTotal > 0 ? <><b>{pastTotal}</b> talks and workshops to date</> : 'Talks and workshops')
+          : <>{pastTotal > 0 && <>累計 <b>{pastTotal}</b> 場</>}演講與工作坊</>}
+        </h2>
+        <p>
+          {L('從社群、校園到企業，分享我實作 AI Agent 的經驗。', 'I share what I’ve learned building AI agents with communities, students and teams.')}
+          {scheduled > 0 && L(`另有 ${scheduled} 場預定。`, ` ${scheduled} more scheduled.`)}
+        </p>
       </div>
-      <TalkProfile talks={talks} year={year} today={today} lang={lang} />
+      {annual && <TalkProfile {...annual} lang={lang} />}
       <div class="tlist">
         {marks.map((t) => {
           const p = find(t.postId);
-          const up = t.date > today;
+          const up = upcoming.includes(t);
           const topic = en ? t.en?.topic : t.topic;
           const detail = en ? t.en?.detail : t.detail;
           return (
@@ -202,12 +208,12 @@ const leadT = projectText(lead, lang);
           {en ? (
             <>
               <h2>I’m ChiChieh Huang, a founder and AI engineer in Taipei.</h2>
-              <p>I’m building Cairn, shared memory for people and AI agents. Before that I built AILogora, a Chinese-first community for AI practitioners that went through AppWorks Accelerator #31. Since late 2023 I’ve written {posts.length} essays explaining generative AI in Chinese, and in {year} I gave {talkTotal} talks across Taiwan.</p>
+              <p>I’m building Cairn, shared memory for people and AI agents. Before that I built AILogora, a Chinese-first community for AI practitioners that went through AppWorks Accelerator #31. Since late 2023 I’ve written {posts.length} essays explaining generative AI in Chinese. {speakingBio.en}</p>
             </>
           ) : (
             <>
               <h2>我是黃琪婕，創辦人，也是 AI 工程師。</h2>
-              <p>2023 年底，我發現生成式 AI 的中文技術文章少得可惜，於是開始寫。後來做了 AILogora、做了 Cairn，也在 {year} 年站上 {talkTotal} 個講台，聊 Agent 和它的記憶。</p>
+              <p>2023 年底，我發現生成式 AI 的中文技術文章少得可惜，於是開始寫。後來做了 AILogora、做了 Cairn，也{speakingBio.zh}</p>
             </>
           )}
           <dl class="kv">

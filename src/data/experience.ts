@@ -65,7 +65,7 @@ export const achievements: Achievement[] = [
   },
 ];
 
-// 2026 年演講、工作坊與企業內訓（日期只知道月份的先標到月）
+// 演講、工作坊與企業內訓（日期只知道月份的先標到月）
 export const talks: Talk[] = [
   { date: '2026-01', event: 'GenAI 小聚', topic: '三刀流工程師', en: { event: 'GenAI Meetup', topic: 'The Three-Sword Engineer' } },
   { date: '2026-01', event: 'Twinkle AI × GDG 一週年活動', detail: '介紹 AILogora，70 餘人線下聚會。', en: { event: 'Twinkle AI × GDG anniversary', detail: 'Introduced AILogora to 70+ people.' } },
@@ -183,14 +183,21 @@ export const talks: Talk[] = [
   { date: '2026-12-18', event: '新創企業發展協會 演講', en: { event: 'Talk for a startup development association' } },
 ];
 
-/** 全站共用台北日期與年度統計，預定場次不算進已完成。 */
-export function talkStats(today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date())) {
-  const year = Number(today.slice(0, 4));
-  const yearTalks = talks.filter((t) => t.date.startsWith(`${year}-`));
-  const completed = yearTalks.filter((t) => t.date <= today);
-  const upcoming = yearTalks.filter((t) => t.date > today).sort((a, b) => a.date.localeCompare(b.date));
+/** 歷年紀錄依台北日期分成已完成和預定。年度圖表在新年度第一場完成後才換年。 */
+export function talkStats(
+  today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()),
+  entries: Talk[] = talks,
+) {
+  const past = entries.filter((t) => t.date <= today).sort((a, b) => b.date.localeCompare(a.date));
+  const upcoming = entries.filter((t) => t.date > today).sort((a, b) => a.date.localeCompare(b.date));
   const count = (items: Talk[]) => items.reduce((n, t) => n + (t.count ?? 1), 0);
-  return { today, year, yearTalks, completed, upcoming, done: count(completed), scheduled: count(upcoming), total: count(yearTalks) };
+  const year = past[0]?.date.slice(0, 4);
+  const annual = year ? {
+    year: Number(year),
+    today,
+    talks: entries.filter((t) => t.date.startsWith(`${year}-`)),
+  } : null;
+  return { past, pastTotal: count(past), upcoming, scheduled: count(upcoming), annual };
 }
 
 export const media: Media[] = [

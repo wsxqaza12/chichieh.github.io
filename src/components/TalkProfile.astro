@@ -1,5 +1,5 @@
 ---
-// 演講的爬升剖面：今年累積場次的階梯圖。建置時畫成 SVG（桌機、手機各一張，字才不會縮到看不清）。
+// 演講的爬升剖面：單一年度累積場次的階梯圖。建置時畫成 SVG（桌機、手機各一張，字才不會縮到看不清）。
 import type { Talk } from '../data/experience';
 import { ui, type Lang } from '../i18n';
 
@@ -11,13 +11,13 @@ const tp = (x: Talk) => (lang === 'en' ? x.en?.topic : x.topic);
 
 const ts = (d: string) => Date.parse(d.length === 7 ? `${d}-15` : d);
 const list = talks
-  .filter((t) => t.date.startsWith(String(year)))
   .map((t) => ({ ...t, t: ts(t.date), n: t.count ?? 1 }))
   .sort((a, b) => a.t - b.t);
 let c = 0;
 const pts = list.map((t) => ({ ...t, c: (c += t.n) }));
 const total = c;
 const done = list.filter((p) => p.date <= today).reduce((n, p) => n + p.n, 0);
+const summary = t.talksSummary(year, done, total - done);
 const A = Date.parse(`${year}-01-01`), B = Date.parse(`${year}-12-31`), now = Date.parse(today);
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
 
@@ -76,12 +76,14 @@ const wide = svg(1200, 320, false), small = svg(600, 360, true);
 ---
 
 <div class="tprof">
-  <svg class="w" viewBox={wide.view} role="img" aria-label={t.talksAria(year, done, total - done)} set:html={wide.body} />
-  <svg class="s" viewBox={small.view} role="img" aria-label={t.talksAria(year, done, total - done)} set:html={small.body} />
+  <p aria-hidden="true">{summary}</p>
+  <svg class="w" viewBox={wide.view} role="img" aria-label={summary} set:html={wide.body} />
+  <svg class="s" viewBox={small.view} role="img" aria-label={summary} set:html={small.body} />
 </div>
 
 <style>
   .tprof { border: 1px solid var(--line); background: var(--ground-2); padding: clamp(14px, 2.4vw, 28px); }
+  .tprof p { margin: 0; font-size: 16px; font-weight: 500; text-wrap: balance; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   .s { display: none; }
   @media (max-width: 700px) { .w { display: none; } .s { display: block; } }

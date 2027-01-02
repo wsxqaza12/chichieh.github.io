@@ -1,6 +1,11 @@
 // 「邀請演講與合作」頁的內容（中、英）。講題都來自實際講過的場次，可以直接改文字。
 // region 對應地形圖上的區域（決定講題卡片上的地名），post 是相關文章的 slug。
 
+export const speakingBio = {
+  zh: '曾在 AWS Summit Taipei、WiDS Taiwan 與台灣人工智慧年會分享 AI Agent 實作。',
+  en: 'I’ve spoken about building AI agents at AWS Summit Taipei, WiDS Taiwan and the Taiwan AI Annual Conference.',
+};
+
 export interface Topic {
   id: string;
   region?: string;
